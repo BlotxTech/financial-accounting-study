@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة المذاكرة التفاعلية | المحاسبة المالية والمواد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playpen+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header & Subject Navigation -->
+    <header class="top-header">
+      <div class="header-top-row">
+        <div class="brand-area">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="فتح قائمة المحاضرات">☰</button>
+          <div class="brand-text">
+            <h1 class="brand-title">دفتر المذاكرة الذكي</h1>
+            <p class="brand-sub" id="subject-subtitle">مراجعة منظمة للامتحانات</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="search-box">
+            <input id="global-search" type="search" placeholder="ابحث عن قيد، مصطلح، تسوية..." autocomplete="off" />
+            <div id="search-results" class="search-dropdown hidden" role="listbox"></div>
+          </div>
+
+          <div class="progress-pill" id="progress-pill" title="نسبة الإنجاز في المادة الحالية">
+            <span id="progress-text">0 / 10</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button id="pen-mode-toggle" class="icon-btn active-toggle" type="button" title="تبديل شكل الجداول (كراسة وقلم جاف / جدول كلاسيكي)" aria-label="وضع الكراسة والقلم">✍️ كراسة</button>
+          <button id="theme-toggle" class="icon-btn" type="button" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل المظهر">🌙</button>
+          <button id="print-btn" class="icon-btn" type="button" title="طباعة أو حفظ PDF" aria-label="طباعة">🖨️</button>
+        </div>
+      </div>
+
+      <!-- Multi-subject Navigation Bar -->
+      <nav class="subjects-nav" id="subjects-nav" aria-label="المواد الدراسية"></nav>
+
+      <!-- Mode Switcher Bar inside Active Subject -->
+      <div class="mode-bar" id="mode-bar">
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" data-view="lectures" type="button" role="tab">المحاضرات بالتفصيل</button>
+          <button class="mode-tab" data-view="master-summary" type="button" role="tab">ملخص المادة كلها (ليلة الامتحان)</button>
+        </div>
+        <div class="mode-meta" id="mode-meta"></div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace" id="workspace">
+      <!-- Sidebar (Lectures List) -->
+      <aside class="sidebar" id="sidebar" aria-label="قائمة المحاضرات">
+        <div class="sidebar-header">
+          <h2>فهرس المحاضرات</h2>
+          <button id="close-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="إغلاق">✕</button>
+        </div>
+        <ul class="lecture-list" id="lecture-list"></ul>
+      </aside>
+      <div class="sidebar-backdrop hidden" id="sidebar-backdrop"></div>
+
+      <!-- Main Content Container -->
+      <main class="main-content" id="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Data Scripts (file:// compatible, no server required) -->
+  <script src="assets/rough.min.js"></script>
+  <script src="data/subjects.js"></script>
+  <script src="data/financial-accounting.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
